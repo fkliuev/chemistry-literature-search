@@ -1,101 +1,125 @@
-![Раскрытый научный журнал в колбе на фоне красного диска](assets/cover.jpg)
+**English** · [Русский](README.ru.md)
+
+![An open scientific journal inside a flask against a red disk](assets/cover.jpg)
 
 # Chemistry Literature Search
 
-**Проводил ли кто-нибудь именно эту реакцию?** Скилл ищет экспериментальные прецеденты и показывает, где в статье или Supporting Information проверить субстрат, условия и выход. Ещё он помогает собрать обзор метода или найти обзорные статьи.
+**Has anyone run this exact reaction?** This skill finds experimental precedents and points you to the substrate, conditions and yield in the paper or its supporting information (SI). It also surveys synthetic methods and finds review articles.
 
-## Установка в ChatGPT Desktop
+## Install in ChatGPT Desktop
 
 > [!IMPORTANT]
-> **До первого поиска обязательно подключите оба коннектора — Wiley Scholar Gateway и Machine Library.** У скилла и каждого источника отдельная установка. Отправьте два промпта ниже по очереди и подтвердите вход в каждый сервис, когда ChatGPT предложит это сделать.
+> **Connect both Wiley Scholar Gateway and Machine Library before your first literature search.** The skill and the two connectors are installed separately. Paste the prompts below one at a time and complete each sign-in when prompted.
 
-### 1. Подключите Wiley Scholar Gateway
+### 1. Connect Wiley Scholar Gateway
 
-Откройте [Scholar Gateway в каталоге ChatGPT](https://chatgpt.com/plugins/scholar-gateway) или вставьте этот промпт в чат.
+Open [Scholar Gateway in the ChatGPT directory](https://chatgpt.com/plugins/scholar-gateway) or paste this prompt into ChatGPT.
 
 ```text
-Помоги подключить Wiley Scholar Gateway в моём ChatGPT.
-Вот приложение Wiley: https://chatgpt.com/plugins/scholar-gateway
-Если оно уже подключено, сразу переходи к проверке. Иначе покажи, где нажать
-Install или Connect, и дождись, пока я подтвержу вход. Затем выполни поиск
-через Scholar Gateway по вопросу «Какие обзоры описывают фотокатализ
-в органическом синтезе?». Покажи название одной работы из ответа Wiley.
-Если вызов завершился ошибкой, сообщи её.
+Help me connect Wiley Scholar Gateway in ChatGPT.
+Here is the Wiley app: https://chatgpt.com/plugins/scholar-gateway
+If it is already connected, proceed to the test. Otherwise, show me where
+to select Install or Connect and wait for me to sign in. Then use Scholar
+Gateway to search for reviews of photocatalysis in organic synthesis.
+Give me the title of one paper returned by Wiley. If the call fails, report the error.
 ```
 
-### 2. Подключите Machine Library
+![Connect ChatGPT in Wiley’s getting-started guide](assets/wiley-connect.png)
 
-Адрес MCP-сервера — `https://mcp.machinelibrary.ai`. Если в Desktop нет кнопки добавления сервера, откройте ChatGPT в браузере под тем же аккаунтом. Доступ к добавлению серверов зависит от тарифа и прав в рабочем пространстве. [Инструкция Machine Library](https://machinelibrary.ai/mcp) · [Настройка MCP в ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+[Wiley’s connection guide](https://prod.webflow.wiley.com/en-kr/research/products/wiley-scholar-gateway/getting-started)
+
+### 2. Connect Machine Library
+
+The MCP endpoint is `https://mcp.machinelibrary.ai`. If Desktop has no option to add a server, open ChatGPT in a browser with the same account. Availability depends on your plan and workspace permissions. [Machine Library setup](https://machinelibrary.ai/mcp) · [OpenAI’s MCP guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
 
 ```text
-Помоги подключить Machine Library в моём ChatGPT. Проверь, доступен ли уже
-инструмент machinelibrary_search. Если нужно добавить сервер, проведи меня
-через Plugins → «+» → Add custom MCP server в веб-версии ChatGPT.
-Название: Machine Library. Адрес: https://mcp.machinelibrary.ai
-Если нужны права администратора, скажи, какой доступ запросить.
-После моего входа выполни machinelibrary_search по теме «organic photoredox
-catalysis» и покажи название и ссылку на одну найденную работу.
-Если поиск недоступен, сообщи причину.
+Help me connect Machine Library in ChatGPT. Check whether machinelibrary_search
+is available. If I need to add the server, guide me through Plugins → “+” →
+Add custom MCP server in ChatGPT on the web. Use the name Machine Library
+and the URL https://mcp.machinelibrary.ai. If admin access is required,
+tell me which permission to request. After I sign in, use machinelibrary_search
+to find a paper on organic photoredox catalysis. Return its title and link.
+If the search is unavailable, tell me why.
 ```
 
-### 3. Установите скилл
+![ChatGPT tab and server address on the Machine Library setup page](assets/machine-library.png)
 
-Откройте новый чат в приложении ChatGPT и вставьте промпт целиком.
+*The ChatGPT tab in Machine Library’s guide. For the current Plugins menu, use the path in the prompt above.*
+
+### 3. Install the skill
+
+Open a new chat in ChatGPT Desktop and paste the full prompt.
 
 ```text
-@skill-creator Создай для меня скилл chemistry-literature-search из готового файла:
+@skill-creator Create a skill named chemistry-literature-search from this file:
 https://raw.githubusercontent.com/fkliuev/chemistry-literature-search/main/SKILL.md
 
-Используй файл целиком. Сохрани имя, описание и все инструкции, включая поиск
-через Wiley Scholar Gateway и Machine Library. Если ссылка не открывается,
-попроси меня прикрепить SKILL.md. Когда скилл будет готов, предложи установить его в ChatGPT.
+Use the entire file. Preserve its name, description and instructions, including
+the requirement to search both Wiley Scholar Gateway and Machine Library.
+If you cannot open the link, ask me to attach SKILL.md. When the skill is ready,
+prompt me to install it in ChatGPT.
 ```
 
-Нажмите **Install**, когда ChatGPT предложит установку. Установленный скилл появится в **Plugins → Skills**. Если чат попросит файл, скачайте [SKILL.md](https://raw.githubusercontent.com/fkliuev/chemistry-literature-search/main/SKILL.md) и прикрепите его в том же чате. Доступность Skills зависит от аккаунта и настроек рабочего пространства. [Справка OpenAI](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+Select **Install** when prompted. Find the installed skill under **Plugins → Skills**. If ChatGPT asks for the file, download [SKILL.md](https://raw.githubusercontent.com/fkliuev/chemistry-literature-search/main/SKILL.md) and attach it in the same chat. Skills availability depends on your account and workspace settings. [OpenAI’s skills guide](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+
+![Skills tab with Create with chat in the Add menu](assets/chatgpt-skills.png)
+
+*Creating a skill via Add → Create with chat.* [Source: OpenAI](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
 
 <details>
-<summary><strong>Установка в Codex и Claude Code</strong></summary>
+<summary><strong>Install in Codex or Claude Code</strong></summary>
 
-Для Codex выполните команду в терминале.
+For Codex, run this command in a terminal.
 
 ```sh
 git clone https://github.com/fkliuev/chemistry-literature-search.git ~/.agents/skills/chemistry-literature-search
 ```
 
-Для Claude Code замените путь назначения на `~/.claude/skills/chemistry-literature-search`. Если уже есть копия без Git, обновите в ней [SKILL.md](SKILL.md).
+For Claude Code, change the destination to `~/.claude/skills/chemistry-literature-search`. To update a copy installed without Git, replace its [SKILL.md](SKILL.md).
 
 </details>
 
-## Примеры запросов
+## Example prompts
 
-- «Есть ли прецедент однореакторного восстановительного аминирования альдегида гипофосфитом натрия? Укажи, какой реагент взяли и как измеряли выход».
-- «Сделай обзор методов фотохимической циклизации нитронов. Для каждой группы методов приведи первичные работы».
-- «Найди обзорные статьи по скелетному редактированию гетероциклов за 2022–2025 годы».
+- “Find a one-pot reductive amination of an aldehyde using sodium hypophosphite. Which reagent did the authors use, and how did they measure the yield?”
+- “Survey methods for photochemical cyclization of nitrones. Cite primary studies for each class of method.”
+- “Find review articles on skeletal editing of heterocycles published in 2022–2025.”
 
-## Как проверить результат
+## How to verify a result
 
-### Сколько продукта удалось выделить?
+### How much product was actually isolated?
 
-> Найди опыт с 3-(трифторметил)бензальдегидом и морфолином в присутствии гипофосфита. Какой выделенный выход?
+> Find the experiment with 3-(trifluoromethyl)benzaldehyde and morpholine in the presence of hypophosphite. What was the isolated yield?
 
-**52% (128 мг).** У Fatkulin и соавт. JOC 2025 это соединение **3df**. При восстановительном аминировании 3-(трифторметил)бензальдегида морфолином в присутствии NaH₂PO₂·H₂O авторы получили **89% по ЯМР** и выделили **52%** после хроматографии. Оба числа относятся к одному опыту на странице S9. [Статья](https://doi.org/10.1021/acs.joc.5c00962) · [Supporting Information](https://doi.org/10.1021/acs.joc.5c00962.s001)
+**52% (128 mg).** In the reductive amination using NaH₂PO₂·H₂O, Fatkulin and colleagues (J. Org. Chem., 2025) measured **89% by NMR** and isolated **52% after chromatography**. Both values belong to compound **3df** on page S9. [Paper](https://doi.org/10.1021/acs.joc.5c00962) · [Supporting information](https://doi.org/10.1021/acs.joc.5c00962.s001)
 
+![Page S9 for 3df, with the NMR yield and isolated mass and yield highlighted](assets/3df-si-s9.png)
 
-![Фрагмент страницы S9 для 3df. Выделены 89% по ЯМР и 128 мг (52%) после хроматографии.](assets/3df-si-s9.png)
+*Fatkulin et al., 2025, p. S9. Cropped and highlighted.* [Original SI](https://doi.org/10.1021/acs.joc.5c00962.s001) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
 
-*Скриншот страницы S9, Fatkulin и соавт., 2025. Фрагмент обрезан, численные результаты подсвечены.* [Страница исходного PDF](https://doi.org/10.1021/acs.joc.5c00962.s001) · [Лицензия CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+### Which catalyst gives the other triazole regioisomer?
 
-### Как получить другой региоизомер триазола?
+> I have a terminal alkyne and an organic azide. Which catalyst gives a 1,5-disubstituted 1,2,3-triazole? Find primary papers for both regioisomers.
 
-> У меня терминальный алкин и органический азид. Какой катализатор выбрать, если нужен 1,5-дизамещённый 1,2,3-триазол? Найди первичные работы для обоих региоизомеров.
-
-| Целевой продукт | Что показал эксперимент |
+| Target | Published experiment |
 | --- | --- |
-| **1,4-дизамещённый триазол** | Tornøe, Christensen и Meldal использовали Cu(I) для региоспецифического циклоприсоединения, в том числе при твёрдофазном синтезе пептидов. [J. Org. Chem., 2002](https://doi.org/10.1021/jo011148j) |
-| **1,5-дизамещённый триазол** | Zhang и соавт. получили этот региоизомер из терминальных алкинов и органических азидов с **Cp*RuCl(PPh₃)₂**. Это прямой прецедент для запрошенного продукта. [JACS, 2005](https://doi.org/10.1021/ja054114s) |
+| **1,4-disubstituted triazole** | Tornøe, Christensen and Meldal used Cu(I) for regiospecific cycloaddition in solid-phase peptide synthesis. [J. Org. Chem., 2002](https://doi.org/10.1021/jo011148j) |
+| **1,5-disubstituted triazole** | Zhang and colleagues used **Cp*RuCl(PPh₃)₂** with organic azides and terminal alkynes, providing a direct precedent for the requested product. [JACS, 2005](https://doi.org/10.1021/ja054114s) |
 
-### Сохранится ли стереохимия при удалении атома азота?
+**Cu(I) · 1,4.** Cropped abstract from Tornøe et al., with the regioisomer highlighted. [Paper](https://doi.org/10.1021/jo011148j)
 
-> Можно ли превратить хиральный пирролидин в циклобутан с сохранением стереохимической информации? Покажи выход, dr и ee для одного и того же субстрата.
+![The copper paper identifies the 1,4-disubstituted product](assets/copper-triazole.png)
 
-**Пирролидин 47 → циклобутан 48:** выход **24%**, **dr > 20:1**, **ee > 97%**. В одном опыте авторы получили высокую стереоселективность при скромном выходе. Рядом приведён спирооксиндол **43 → 44** с выходом **46%** и **ee = 97%**. Номера соединений позволяют проверить, к какому продукту относится каждое число. [JACS, 2021 · схема 1 и обсуждение](https://pmc.ncbi.nlm.nih.gov/articles/PMC8603356/)
+**Ru · 1,5.** Abstract excerpt from Zhang et al. in the HKUST research repository. [Authors’ record](https://researchportal.hkust.edu.hk/en/publications/ruthenium-catalyzed-cycloaddition-of-alkynes-and-organic-azides/)
+
+![The ruthenium paper names the catalyst and 1,5-disubstituted product](assets/ruthenium-triazole.png)
+
+### Does stereochemical information survive nitrogen deletion?
+
+> Can a chiral pyrrolidine be converted to a cyclobutane with retention of stereochemical information? Give the yield, dr and ee for the same substrate.
+
+**cis-47 → cis-48.** Scheme 1 gives **24% yield, dr > 20:1 and ee = 97%**. The discussion gives **ee > 97%** for the same product. The adjacent spirooxindole example **43 → 44** gave **46% yield and ee = 97%**. [Hui et al., JACS, 2021 · Scheme 1 and discussion](https://pmc.ncbi.nlm.nih.gov/articles/PMC8603356/)
+
+![Scheme 1 showing 43 to 44 and cis-47 to cis-48 with the measurements for each product](assets/cyclobutane-scheme.jpg)
+
+*Hui et al., 2021. Cropped from Scheme 1.* [Original](https://doi.org/10.1021/jacs.1c10175) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

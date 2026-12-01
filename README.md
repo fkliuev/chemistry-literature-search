@@ -19,7 +19,7 @@ https://raw.githubusercontent.com/fkliuev/chemistry-literature-search/main/SKILL
 
 Нажмите **Install**, когда ChatGPT предложит установку. Установленный скилл появится в **Plugins → Skills**. Если чат попросит файл, скачайте [SKILL.md](https://raw.githubusercontent.com/fkliuev/chemistry-literature-search/main/SKILL.md) и прикрепите его в том же чате. Доступность Skills зависит от аккаунта и настроек рабочего пространства. [Справка OpenAI](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
 
-> **Источники поиска.** Подключите Wiley Scholar Gateway и Machine Library в клиенте и включите веб-поиск. Если какой-либо источник недоступен, скилл укажет это в ответе.
+> **Источники поиска.** Подключите **[Wiley Scholar Gateway](https://chatgpt.com/plugins/scholar-gateway)** и **[Machine Library](https://machinelibrary.ai/mcp)** в клиенте и включите веб-поиск. Если какой-либо источник недоступен, скилл укажет это в ответе.
 
 <details>
 <summary><strong>Установка в Codex и Claude Code</strong></summary>
